@@ -55,3 +55,27 @@ CREATE TABLE IF NOT EXISTS pelanggan (
         ON UPDATE CASCADE
         ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS jenis_mobil (
+    id_jenis INT AUTO_INCREMENT PRIMARY KEY,
+    nama_jenis VARCHAR(50),
+    kapasitas_penumpang INT,
+    tarif_sewa_per_hari DECIMAL(12, 2),
+    tarif_denda_per_jam DECIMAL(12, 2),
+    deskripsi TEXT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS mobil (
+    id_mobil INT AUTO_INCREMENT PRIMARY KEY,
+    id_cabang INT,
+    id_jenis INT,
+    plat_nomor VARCHAR(15) UNIQUE NOT NULL,
+    merk VARCHAR(50),
+    model VARCHAR(50),
+    tahun_produksi INT,
+    warna VARCHAR(30),
+    status_mobil ENUM('tersedia', 'disewa', 'perawatan'),
+
+    CONSTRAINT fk_cabang FOREIGN KEY (id_cabang) REFERENCES cabang(id_cabang),
+    CONSTRAINT fk_jenis FOREIGN KEY (id_jenis) REFERENCES jenis_mobil(id_jenis)
+) ENGINE=InnoDB;
