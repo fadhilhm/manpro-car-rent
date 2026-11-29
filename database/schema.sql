@@ -33,3 +33,25 @@ CREATE TABLE IF NOT EXISTS pegawai (
     ON UPDATE CASCADE
     ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+
+-- 4. Tabel Pelanggan (Member)
+CREATE TABLE IF NOT EXISTS pelanggan (
+    id_pelanggan INT AUTO_INCREMENT PRIMARY KEY,
+    verified_by_admin_id INT NULL,
+    nik VARCHAR(20) NOT NULL UNIQUE,
+    no_sim VARCHAR(25) UNIQUE NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    no_telepon VARCHAR(20) NOT NULL,
+    alamat TEXT NOT NULL,
+    status_verifikasi ENUM('pending', 'verified', 'rejected') NOT NULL DEFAULT 'pending',
+    tanggal_verifikasi DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_pelanggan_admin
+        FOREIGN KEY (verified_by_admin_id) REFERENCES admin(id_admin)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+) ENGINE=InnoDB;
