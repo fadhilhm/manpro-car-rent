@@ -1,1 +1,5 @@
-.idea
+# module
+node_modules/
+package-lock.json
+.vscode/
+.md
