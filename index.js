@@ -8,6 +8,8 @@ const port = 3000;
 
 const ROUTES = {
     auth: require('./routes/auth'),
+    mobil: require('./routes/mobil'),
+    peminjaman: require('./routes/peminjaman')
 };
 
 const PATHS = {
@@ -69,6 +71,8 @@ app.get('/', (req, res) => {
 
 // Routes
 app.use('/api', ROUTES.auth);
+app.use('/api/mobil', ROUTES.mobil);
+app.use('/api/peminjaman', ROUTES.peminjaman);
 
 // Connect ke MySQL
 connectMySQL().then(() => {
