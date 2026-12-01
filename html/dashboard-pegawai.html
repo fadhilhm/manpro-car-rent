@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/dashboard-pegawai.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <main>
+        <div class="main-container">
+            <div class="sidebar">
+                <h2>DW Car Rental</h2>
+                <div class="menu">
+                    <button class="active">
+                        <img src="/image/dashboard.png" alt="">
+                        <span>Kelola Peminjaman</span>
+                    </button>
+                    <button id="kelola-mobil-btn">
+                        <img src="/image/katalog.png" alt="">
+                        <span>Kelola Mobil</span>
+                    </button>
+                </div>
+
+                <div class="exit">
+                    <button id="exit-button">
+                        <img src="/image/exit.png" alt="">
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="header">
+                <h1>Kelola Peminjaman</h1>
+            </div>
+
+            <div class="main-content">
+                <div class="table-container">
+                    <h3>Data Penyewaan</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Pelanggan</th>
+                                <th scope="col">Mobil</th>
+                                <th scope="col">Nopol</th>
+                                <th scope="col">Tanggal</th>
+                                <th scope="col">Deadline</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body-peminjaman">
+                            <tr>
+                                <td colspan="7" style="text-align: center;"> Memuat data peminjaman... </td>
+                            </tr>
+                        </tbody>
+
+                        <!-- <tbody>     
+                            <tr>
+                                <td>Anton</td>
+                                <td>Toyota Avanza</td>
+                                <td>D 1234 AB</td>
+                                <td>20 Januari 2026</td>
+                                <td>25 Januari 2026</td>
+                                <td>
+                                    <p id="waiting-status">Menunggu Konfirmasi</p>
+                                    <p id="rent-status">Dipinjam</p>
+                                    <p id="returned-status">Dikembalikan</p>
+                                </td>
+                                <td>
+                                    <div class="action-btn-container">
+                                        <button class="action-button" id="action-button-konfirmasi">Konfirmasi</button>
+                                        <button class="action-button" id="action-button">Tindakan</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody> -->
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- POP UP Selesaikan -->
+        <!-- Enable dengan JS -->
+        <!-- Caranya timpa class css -->
+        <div class="popup-overlay" id="popupOverlay">
+
+            <div class="popup-container">
+
+                <div class="popup-header">
+                    <h2>Form Pengembalian</h2>
+                    <button id="closePopup">&times;</button>
+                </div>
+
+                <div class="summary-container">
+                    <h2 id="popup-title">Toyota Avanza</h2>
+
+                    <p id="popup-nopol">Plat no: B 1234 ABC</p>
+
+                    <div class="summary-location">
+                        <img src="/image/location.png" alt="">
+                        <p id="popup-cabang">Cabang: Jl Diponegoro No 22, Citarum</p>
+                    </div>
+
+                    <div class="summary-location"></div>
+                    <p id="popup-harga-sewa">Harga / hari: Rp750.000</p>
+                </div>
+
+                <div class="summary-car-detail">
+                    <div class="summary-car-spec">
+                        <img src="/image/person.png" alt="">
+                        <p id="popup-kapasitas">7 Kursi</p>
+                    </div>
+
+                    <div class="summary-car-spec">
+                        <img src="/image/calender.png" alt="">
+                        <p id="popup-tahun-keluaran">2022</p>
+                    </div>
+
+                    <div class="summary-car-spec">
+                        <img src="/image/car.png" alt="">
+                        <p id="popup-tipe">2022</p>
+                    </div>
+                </div>
+
+                <form class="popup-form">
+                    <div class="input-group">
+                        <label>Nama Penyewa</label>
+                        <input type="text" id="nama-penyewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Sewa</label>
+                        <input type="date" id="tanggal-sewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Batas Kembali</label>
+                        <input type="date" id="tanggal-kembali" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jumlah Hari Terlambat</label>
+                        <input type="text" id="jumlah-terlambat" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Total Denda</label>
+                        <input type="text" id="total-denda" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Depan Mobil</label>
+                        <input type="url" id="foto-depan-sesudah" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Belakang Mobil</label>
+                        <input type="url" id="foto-belakang-sesudah" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Kanan Mobil</label>
+                        <input type="url" id="foto-kanan-sesudah" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Kiri Mobil</label>
+                        <input type="url" id="foto-kiri-sesudah" required>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-cancel" id="cancelPopup">
+                            Batal
+                        </button>
+
+                        <button type="submit" class="btn-submit" id="btn-submit-tindakan">
+                            Kembalikan
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- konfirmasi -->
+        <div class="popup-overlay" id="popupOverlayKonfirmasi">
+
+            <div class="popup-container">
+
+                <div class="popup-header">
+                    <h2>Form Konfirmasi</h2>
+                    <button id="closePopupKonfirmasi">&times;</button>
+                </div>
+
+                <div class="summary-container">
+                    <h2 id="popup-title">Toyota Avanza</h2>
+
+                    <p id="popup-nopol">B 1234 ABC</p>
+
+                    <div class="summary-location">
+                        <img src="/image/location.png" alt="">
+                        <p id="popup-cabang">Cabang: Jl Diponegoro No 22, Citarum</p>
+                    </div>
+
+                    <p id="popup-harga-sewa">Harga / Hari: Rp750.000</p>
+
+                    <div class="summary-car-detail">
+                        <div class="summary-car-spec">
+                            <img src="/image/person.png" alt="">
+                            <p id="popup-kapasitas">7 Kursi</p>
+                        </div>
+
+                        <div class="summary-car-spec">
+                            <img src="/image/calender.png" alt="">
+                            <p id="popup-tahun-keluaran">2022</p>
+                        </div>
+
+                        <div class="summary-car-spec">
+                            <img src="/image/car.png" alt="">
+                            <p id="popup-tipe">2022</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <form class="popup-form">
+                    <div class="input-group">
+                        <label>Nama Peminjam</label>
+                        <input type="text" id="nama-penyewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Peminjaman</label>
+                        <input type="date" id="tanggal-sewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Batas Kembali</label>
+                        <input type="date" id="tanggal-kembali" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Depan Mobil</label>
+                        <input type="url" id="foto-depan-sebelum" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Belakang Mobil</label>
+                        <input type="url" id="foto-belakang-sebelum" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Kanan Mobil</label>
+                        <input type="url" id="foto-kanan-sebelum" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Link Foto Kiri Mobil</label>
+                        <input type="url" id="foto-kiri-sebelum" required>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-cancel" id="cancelPopupKonfirmasi">
+                            Batal
+                        </button>
+
+                        <button type="submit" class="btn-submit" id="submitPopupKonfirmasi">
+                            Konfirmasi
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- detail -->
+        <div class="popup-overlay" id="popupOverlayDetail">
+
+            <div class="popup-container">
+
+                <div class="popup-header">
+                    <h2>Detail Peminjaman</h2>
+                    <button id="closePopupDetail">&times;</button>
+                </div>
+
+                <form class="popup-form">
+                    <div class="summary-container">
+                        <h2 id="popup-title">Toyota Avanza</h2>
+
+                        <p id="popup-nopol">B 1234 ABC</p>
+
+                        <div class="summary-location">
+                            <img src="/image/location.png" alt="">
+                            <p id="popup-cabang">Cabang: Jl Diponegoro No 22, Citarum</p>
+                        </div>
+
+                        <p id="popup-harga-sewa">Harga / Hari: Rp750.000</p>
+
+                        <div class="summary-car-detail">
+                            <div class="summary-car-spec">
+                                <img src="/image/person.png" alt="">
+                                <p id="popup-kapasitas">7 Kursi</p>
+                            </div>
+
+                            <div class="summary-car-spec">
+                                <img src="/image/calender.png" alt="">
+                                <p id="popup-tahun-keluaran">2022</p>
+                            </div>
+
+                            <div class="summary-car-spec">
+                                <img src="/image/car.png" alt="">
+                                <p id="popup-tipe">2022</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label>Nama Peminjam</label>
+                        <input type="text" id="nama-penyewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Peminjaman</label>
+                        <input type="text" id="tanggal-sewa" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tanggal Kembali</label>
+                        <input type="date" id="tanggal-kembali" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jumlah Hari Terlambat</label>
+                        <input type="text" id="jumlah-terlambat" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Total Denda</label>
+                        <input type="text" id="total-denda" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Total Biaya</label>
+                        <input type="text" id="total-biaya" readonly>
+                    </div>
+
+                    <h3>Foto Sebelum</h3>
+
+                    <div class="input-group">
+                        <label>Foto Depan</label>
+                        <input type="url" id="detail-foto-depan-sebelum" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Belakang</label>
+                        <input type="url" id="detail-foto-belakang-sebelum" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Kanan</label>
+                        <input type="url" id="detail-foto-kanan-sebelum" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Kiri</label>
+                        <input type="url" id="detail-foto-kiri-sebelum" readonly>
+                    </div>
+
+                    <h3>Foto Sesudah</h3>
+
+                    <div class="input-group">
+                        <label>Foto Depan</label>
+                        <input type="url" id="detail-foto-depan-sesudah" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Belakang</label>
+                        <input type="url" id="detail-foto-belakang-sesudah" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Kanan</label>
+                        <input type="url" id="detail-foto-kanan-sesudah" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto Kiri</label>
+                        <input type="url" id="detail-foto-kiri-sesudah" readonly>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-cancel" id="cancelPopupDetail">
+                            Tutup
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+    <script type="module" src="/js/dashboardPegawai.js"></script>
+</body>
+
+</html>
