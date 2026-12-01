@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/katalog-mobil.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <title>Katalog Mobil</title>
+</head>
+
+<body>
+    <main>
+        <div class="main-container">
+            <div class="sidebar">
+                <h2>DW Rental Car</h2>
+
+                <div class="menu">
+
+                    <button>
+                        <img src="../public/image/dashboard.png" alt="">
+                        <span>Dashboard</span>
+                    </button>
+
+                    <button class="active">
+                        <img src="../public/image/katalog.png" alt="">
+                        <span>Katalog Mobil</span>
+                    </button>
+
+                </div>
+
+                <div class="exit">
+                    <button>
+                        <img src="/public/image/exit.png" alt="">
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="header">
+                <h1 class="title">Katalog Mobil</h1>
+            </div>
+
+            <div class="main">
+                <label for="id-cabang-selection">Silahkan pilih cabang lokasi anda: </label>
+                <select name="id-cabang-selection" id="id-cabang-selection">
+                    <option value="Cabang Citarum">Citarum</option>
+                    <option value="Cabang Dago">Dago</option>
+                    <option value="Cabang Riau">Riau</option>
+                    <option value="Cabang Cihampelas">Cihampelas</option>
+                    <option value="Cabang Buah Batu">Buah Batu</option>
+                </select>
+
+                <!-- Container produk -->
+
+                <div class="product-container" id="productContainer">
+
+                </div>
+            </div>
+                
+            <!-- Pop up pinjam-->
+
+            <div class="popup-overlay" id="popupOverlay">
+
+                <div class="popup-container">
+
+                    <div class="popup-header">
+                        <h2>Detail Peminjaman</h2>
+                        <button id="closePopup">&times;</button>
+                    </div>
+
+                    <div class="summary-container">
+                        <h2 id="popup-title">Toyota Avanza</h2>
+
+                        <p id="popup-nopol">B 1234 ABC</p>
+
+                        <div class="summary-location">
+                            <img src="../public/image/location.png" alt="">
+                            <p id="popup-cabang">Cabang: Jl Diponegoro No 22, Citarum</p>
+                        </div>
+                        
+                        <div class="summary-location">
+                            <img src="../public/image/mail.png" alt="">
+                            <p id="popup-email-cabang">Diponegoro@gmail.com</p>
+                        </div>
+
+                        
+                        <div class="summary-location">
+                            <img src="../public/image/phone.png" alt="">
+                            <p id="popup-no-telp-cabang">089123214235</p>
+                        </div>
+
+                        <p id="popup-harga-sewa">Harga / Hari: Rp750.000</p>
+
+                        <div class="summary-car-detail">
+                            <div class="summary-car-spec">
+                                <img src="../public/image/person.png" alt="">
+                                <p id="popup-kapasitas">7 Kursi</p>
+                            </div>
+
+                            <div class="summary-car-spec">
+                                <img src="../public/image/calender.png" alt="">
+                                <p id="popup-tahun-keluaran">2022</p>
+                            </div>
+
+                            <div class="summary-car-spec">
+                                <img src="../public/image/car.png" alt="">
+                                <p id="popup-tipe">2022</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <form class="popup-form" method="post">
+
+                        <div class="input-group">
+                            <label>Pilih Tanggal Mulai</label>
+                            <input type="date" id="tanggal-mulai" required
+                                onclick="document.getElementById('tanggal-mulai').showPicker()">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Pilih Tanggal Kembali</label>
+                            <input type="date" id="tanggal-kembali" required
+                                onclick="document.getElementById('tanggal-kembali').showPicker()">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Total Harga</label>
+                            <input type="text" id="total-harga" readonly>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn-cancel" id="cancelPopup">
+                                Batal
+                            </button>
+
+                            <button type="submit" class="btn-submit" id="button-submit">
+                                Booking
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+    </main>
+    <script type="module" src="../js/katalogMobil.js"></script>
+</body>
+
+</html>
