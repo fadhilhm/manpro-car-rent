@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="/css/profil-modal.css">
     <title>Dashboard</title>
 </head>
 
@@ -25,6 +26,10 @@
                     <button id="kelola-mobil-btn">
                         <img src="/image/katalog.png" alt="">
                         <span>Kelola Mobil</span>
+                    </button>
+                    <button id="btn-profil-saya">
+                        <img src="/image/person.png" alt="">
+                        <span>Profil Saya</span>
                     </button>
                 </div>
 
@@ -60,27 +65,6 @@
                                 <td colspan="7" style="text-align: center;"> Memuat data peminjaman... </td>
                             </tr>
                         </tbody>
-
-                        <!-- <tbody>     
-                            <tr>
-                                <td>Anton</td>
-                                <td>Toyota Avanza</td>
-                                <td>D 1234 AB</td>
-                                <td>20 Januari 2026</td>
-                                <td>25 Januari 2026</td>
-                                <td>
-                                    <p id="waiting-status">Menunggu Konfirmasi</p>
-                                    <p id="rent-status">Dipinjam</p>
-                                    <p id="returned-status">Dikembalikan</p>
-                                </td>
-                                <td>
-                                    <div class="action-btn-container">
-                                        <button class="action-button" id="action-button-konfirmasi">Konfirmasi</button>
-                                        <button class="action-button" id="action-button">Tindakan</button>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody> -->
                     </table>
                 </div>
             </div>
@@ -413,6 +397,7 @@
         </div>
 
     </main>
+    <script type="module" src="/js/profil-modal.js"></script>
     <script type="module" src="/js/dashboardPegawai.js"></script>
 </body>
 

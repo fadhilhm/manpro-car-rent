@@ -1,4 +1,4 @@
-import { addBooking, getDaftarMobil, formatToRupiah } from "./api.js";
+import { addBooking, getDaftarMobil, getDaftarCabang, formatToRupiah } from "./api.js";
 
 // =================================================================
 // 1. SELECTOR
@@ -28,19 +28,10 @@ const cabangSelection = document.getElementById('id-cabang-selection');
 // =================================================================
 // 2. NAVIGATION
 // =================================================================
-/**
- * Navigation Form
- * Author: Pearce Nathaniel N.
-*/
-
 dashboardButton.addEventListener('click', () => {
     window.location.href = '/dashboard-member';
 });
 
-/**
- * Log Out Confirmation Pop up
- * Author: Pearce Nathaniel N.
-*/
 exitButton.addEventListener('click', () => {
     const confirmLogout = confirm("Apakah Anda yakin ingin keluar dari sistem?");
 
@@ -59,9 +50,33 @@ let daftarMobil;
 
 async function initPage() {
     try {
-        daftarMobil = await getDaftarMobil(); 
-        
-        renderKatalogMobil(); 
+        const [resCabang, dataMobil] = await Promise.all([
+            getDaftarCabang(),
+            getDaftarMobil()
+        ]);
+
+        daftarMobil = dataMobil;
+
+        // Isi opsi cabang secara dinamis dari tabel CABANG
+        cabangSelection.innerHTML = '';
+        const listCabang = resCabang.data || [];
+
+        if (listCabang.length === 0) {
+            cabangSelection.innerHTML = '<option value="">Tidak ada cabang terdaftar</option>';
+        } else {
+            // Opsi tambahan jika member ingin melihat mobil di semua cabang
+            cabangSelection.add(new Option('Semua Cabang', 'all'));
+
+            listCabang.forEach((cabang, index) => {
+                // Otomatis memilih cabang pertama sebagai default
+                const isDefault = index === 0;
+                cabangSelection.add(
+                    new Option(cabang.NamaCabang, cabang.IDCabang, isDefault, isDefault)
+                );
+            });
+        }
+
+        renderKatalogMobil();
     } catch (error) {
         console.error("Gagal memuat katalog: ", error);
         productContainer.innerHTML = `<p>Gagal memuat katalog mobil. Hubungi admin atau coba lagi nanti.</p>`;
@@ -69,17 +84,17 @@ async function initPage() {
 }
 
 function renderKatalogMobil() {
-    console.log(daftarMobil);
-
     try {
         productContainer.innerHTML = '';
 
         const cabangTerpilih = cabangSelection.value;
-        const mobilCabang = daftarMobil.filter(mobil => mobil.NamaCabang === cabangTerpilih);
+        const mobilCabang = cabangTerpilih === 'all'
+            ? daftarMobil
+            : daftarMobil.filter(mobil => Number(mobil.IDCabang) === Number(cabangTerpilih));
 
-        if (mobilCabang.length == 0) {
+        if (mobilCabang.length === 0) {
             productContainer.innerHTML =
-                `<p class="empty-message">Saat ini tidak ada mobil yang tersedia untuk disewa.</p>`;
+                `<p class="empty-message">Saat ini tidak ada mobil yang tersedia untuk disewa di cabang ini.</p>`;
             return;
         }
 
@@ -159,11 +174,6 @@ productContainer.addEventListener('click', (e) => {
     }
 });
 
-/**
- * Cancel Pop Up Peminjaman
- * Author: Fadhil & Pearce Nathaniel N.
- */
-
 const closePopup = (e) => {
     e.preventDefault();
     const formElement = document.querySelector(".popup-form");
@@ -194,12 +204,6 @@ document.querySelector(".popup-form").addEventListener("submit", async (e) => {
 
     addBooking(data);
 });
-
-/**
- * Display Total Harga Peminjaman
- * Author: Pearce Nathaniel N.
- */
-
 
 // Parse Text to number
 function parseHargaSewa() {

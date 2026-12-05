@@ -26,6 +26,7 @@ router.get('/get-data-mobil', async (req, res) => {
         const [rows] = await pool.execute(`
             SELECT 
                 M.Nopol, 
+                M.IDCabang,
                 MK.NamaMerek, 
                 T.NamaTipe, 
                 T.Kapasitas, 
@@ -335,6 +336,26 @@ router.put('/update-data-mobil', async (req, res) => {
         return res.status(500).json({ success: false, message: 'Internal Error.' });
     } finally {
         connection.release();
+    }
+});
+
+router.get('/cabang', async (req, res) => {
+    try {
+        const pool = getPool();
+        const [rows] = await pool.execute(
+            'SELECT IDCabang, NamaCabang, NamaJalan, AlamatEmail, NoTelp FROM CABANG ORDER BY IDCabang ASC'
+        );
+
+        return res.status(200).json({
+            success: true,
+            data: rows
+        });
+    } catch (error) {
+        console.error('Error GET /api/mobil/cabang:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Gagal mengambil daftar cabang.'
+        });
     }
 });
 

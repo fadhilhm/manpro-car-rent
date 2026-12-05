@@ -8,10 +8,6 @@ kelolaPeminjamanBtn.addEventListener('click', (e) => {
     window.location.href = '/dashboard-pegawai'
 })
 
-/**
- * Log Out Confirmation Pop up
- * Author: Pearce Nathaniel N.
-*/
 exitButton.addEventListener('click', () => {
     const confirmLogout = confirm("Apakah Anda yakin ingin keluar dari sistem?");
 
