@@ -1,0 +1,129 @@
+.profil-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+    z-index: 9999;
+}
+
+.profil-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.profil-container {
+    width: 450px;
+    max-width: 92vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: #f8f8f8;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-family: "Open Sans", sans-serif;
+    transform: translateY(15px);
+    transition: 0.25s ease;
+}
+
+.profil-overlay.active .profil-container {
+    transform: translateY(0);
+}
+
+.profil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.profil-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.profil-close-btn {
+    border: none;
+    background: none;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    color: #374151;
+}
+
+.profil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.profil-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profil-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.profil-group input,
+.profil-group select {
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.profil-group input:focus,
+.profil-group select:focus {
+    border-color: #3751FE;
+}
+
+.profil-divider {
+    border: none;
+    border-top: 1px solid #d8d8d8;
+    margin: 4px 0;
+}
+
+.profil-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.profil-btn-cancel {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid #cfcfcf;
+    background-color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profil-btn-submit {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    background-color: #3751FE;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profil-btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

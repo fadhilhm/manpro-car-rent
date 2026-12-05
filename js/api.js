@@ -259,3 +259,56 @@ export async function getDetailFotoPeminjaman(nopol, idMember) {
         throw error;
     }
 }
+
+export async function getUserProfile() {
+    try {
+        const response = await fetch('/api/user/profile', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+        return { status: response.status, ...data };
+    } catch (error) {
+        console.error("Error pada js/api.js (getUserProfile): ", error);
+        throw error;
+    }
+}
+
+export async function updateUserProfile(profileData) {
+    try {
+        const response = await fetch('/api/user/profile', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(profileData)
+        });
+
+        const data = await response.json();
+        return { status: response.status, ...data };
+    } catch (error) {
+        console.error("Error pada js/api.js (updateUserProfile): ", error);
+        throw error;
+    }
+}
+
+/**
+ * Mengambil daftar seluruh cabang dari database
+ */
+export async function getDaftarCabang() {
+    try {
+        const response = await fetch('/api/mobil/cabang');
+
+        if (!response.ok) {
+            throw new Error(`Gagal mengambil daftar cabang. Status: ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Error pada js/api.js (getDaftarCabang): ", error);
+        throw error;
+    }
+}

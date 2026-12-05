@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@400;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="/css/profil-modal.css">
     <title>Katalog Mobil</title>
 </head>
 
@@ -30,6 +31,11 @@
                         <span>Katalog Mobil</span>
                     </button>
 
+                    <button id="btn-profil-saya">
+                        <img src="/image/person.png" alt="">
+                        <span>Profil Saya</span>
+                    </button>
+
                 </div>
 
                 <div class="exit">
@@ -47,11 +53,7 @@
             <div class="main">
                 <label for="id-cabang-selection">Silahkan pilih cabang lokasi anda: </label>
                 <select name="id-cabang-selection" id="id-cabang-selection">
-                    <option value="Cabang Citarum">Citarum</option>
-                    <option value="Cabang Dago">Dago</option>
-                    <option value="Cabang Riau">Riau</option>
-                    <option value="Cabang Cihampelas">Cihampelas</option>
-                    <option value="Cabang Buah Batu">Buah Batu</option>
+                    <option value="">Memuat daftar cabang...</option>
                 </select>
 
                 <!-- Container produk -->
@@ -150,7 +152,8 @@
             </div>
 
     </main>
-    <script type="module" src="../js/katalogMobil.js"></script>
+    <script type="module" src="/js/profil-modal.js"></script>
+    <script type="module" src="/js/katalogMobil.js"></script>
 </body>
 
 </html>
